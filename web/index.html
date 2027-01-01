@@ -86,7 +86,7 @@ npm run upload -- data/CODE_REVIEW_GENERAL.jsonl --dry-run</pre>
           <tr><td>Truth judge window</td><td>Non-empty reference answer, key facts within first 700 chars</td><td><span class="pill">30/30 PASS</span></td></tr>
           <tr><td>Distinct preference pairs</td><td>chosen != rejected and truth != rejected</td><td><span class="pill">30/30 PASS</span></td></tr>
           <tr><td>Duplicate & overlap guard</td><td>Unicode NFC exact dedupe + pairwise Jaccard &lt; 0.50</td><td><span class="pill">PASS (0.28 / 0.40)</span></td></tr>
-          <tr><td>Provenance attestation</td><td>Valid https:// official spec URLs, non-synthetic source_kind</td><td><span class="pill">12 DOMAINS</span></td></tr>
+          <tr><td>Documentation sources</td><td>AI-drafted rows link to official documentation and are labeled synthetic</td><td><span class="pill">12 DOMAINS</span></td></tr>
           <tr><td>EIP-191 submission v1</td><td>5-line canonical message + sha256 body hash + chain_id 11155111</td><td><span class="pill">TESTED</span></td></tr>
         </tbody>
       </table>

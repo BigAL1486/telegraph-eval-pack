@@ -8,8 +8,12 @@ Live overview: https://telegraph-eval-pack.surge.sh
 
 Two JSONL datasets ready for Telegraph's `POST /api/evalpool/submissions` endpoint, plus a TypeScript validator and signer:
 
-1. `data/CODE_REVIEW_GENERAL.jsonl`: 15 distinct `preference_pair` rows covering Python, Go, TypeScript, React, Rust, and PostgreSQL design, resource leaks, concurrency, and pagination flaws. Every row includes a concise `prompt` under 400 characters, an expert `truth` reference under 700 characters, a stronger `chosen` answer, a plausible-but-flawed `rejected` answer, and a primary documentation `source_url` across 8 official domains.
+1. `data/CODE_REVIEW_GENERAL.jsonl`: 15 distinct `preference_pair` rows covering Python, Go, TypeScript, React, Rust, and PostgreSQL design, resource leaks, concurrency, and pagination flaws. Every row includes a concise `prompt` under 400 characters, a `truth` reference under 700 characters, a stronger `chosen` answer, a plausible-but-flawed `rejected` answer, and a primary documentation `source_url` across 8 official domains.
 2. `data/SECURITY_REVIEW_GENERAL.jsonl`: 15 distinct `preference_pair` rows covering SQL injection, SSRF, missing JWT signature verification, path traversal, timing attacks, OS command injection, credentialed CORS reflection, unsafe YAML loading, weak password hashing, open redirects, IDOR, mass assignment, prototype pollution, insecure cookies, and React XSS. Backed by OWASP, Node.js, and PortSwigger references.
+
+## Provenance correction
+
+The questions and answers in these 30 rows were drafted with AI from public documentation and reviewed by LoopedIn Labs. The original upload labeled all 30 rows source_kind "human". That label was a mistake. The files in the repository now label all 30 rows source_kind "synthetic", which Telegraph records as unverified. The 30 rows already uploaded to the devnode still carry the original label. Telegraph only supports replacing a stored row if that row has no truth reference, and these rows all have one. Re-uploading the same questions would create duplicates, so we did not re-upload them.
 
 ## Why these two intents
 

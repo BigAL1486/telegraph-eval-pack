@@ -27,7 +27,7 @@ export interface ValidationReport {
   uniqueDomains: string[];
 }
 
-const DISALLOWED_SOURCE_KINDS = new Set(["llm", "synthetic", "generated", "model"]);
+const AI_SOURCE_KINDS = new Set(["llm", "synthetic", "generated", "model"]);
 
 export function normalizeText(s: string): string {
   return s.normalize("NFC").replace(/\s+/g, " ").trim();
@@ -58,6 +58,7 @@ export function validateJsonlFile(filePath: string, expectedIntent: string): Val
   const seenPrompts = new Set<string>();
   const promptTokens: Set<string>[] = [];
   const domains = new Set<string>();
+  let aiRows = 0;
   let validRows = 0;
 
   for (let i = 0; i < lines.length; i++) {
@@ -124,8 +125,8 @@ export function validateJsonlFile(filePath: string, expectedIntent: string): Val
     }
 
     if (row.provenance) {
-      if (row.provenance.source_kind && DISALLOWED_SOURCE_KINDS.has(row.provenance.source_kind.toLowerCase())) {
-        rowErrors.push(`source_kind "${row.provenance.source_kind}" is marked unverified by Telegraph`);
+      if (row.provenance.source_kind && AI_SOURCE_KINDS.has(row.provenance.source_kind.toLowerCase())) {
+        aiRows++;
       }
       if (row.provenance.source_url) {
         try {
@@ -146,6 +147,10 @@ export function validateJsonlFile(filePath: string, expectedIntent: string): Val
     } else {
       validRows++;
     }
+  }
+
+  if (aiRows > 0) {
+    warnings.push(String(aiRows) + " AI-generated rows: Telegraph records their provenance as unverified");
   }
 
   let maxPairwiseJaccard = 0;

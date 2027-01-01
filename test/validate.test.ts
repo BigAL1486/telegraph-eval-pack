@@ -14,7 +14,7 @@ describe("Telegraph Eval Pack validation", () => {
     assert.equal(rep.totalRows, 15);
     assert.equal(rep.validRows, 15);
     assert.deepEqual(rep.errors, []);
-    assert.equal(rep.warnings.length, 0);
+    assert.deepEqual(rep.warnings, ["15 AI-generated rows: Telegraph records their provenance as unverified"]);
     assert.ok(rep.maxPairwiseJaccard < 0.5, `expected low overlap, got ${rep.maxPairwiseJaccard}`);
     assert.ok(rep.uniqueDomains.length >= 4);
   });
@@ -27,7 +27,7 @@ describe("Telegraph Eval Pack validation", () => {
     assert.equal(rep.totalRows, 15);
     assert.equal(rep.validRows, 15);
     assert.deepEqual(rep.errors, []);
-    assert.equal(rep.warnings.length, 0);
+    assert.deepEqual(rep.warnings, ["15 AI-generated rows: Telegraph records their provenance as unverified"]);
     assert.ok(rep.maxPairwiseJaccard < 0.5, `expected low overlap, got ${rep.maxPairwiseJaccard}`);
     assert.ok(rep.uniqueDomains.length >= 3);
   });
