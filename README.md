@@ -47,7 +47,14 @@ Both files were uploaded to Telegraph's devnode on Sepolia, chain ID 11155111, o
 | `CODE_REVIEW_GENERAL` | 15 of 15 | 12 | 3 | `c532c34cdff3a8e8f664ec7f86ce18487eb0b964465a9c66e91e9af9938f1fff` |
 | `SECURITY_REVIEW_GENERAL` | 15 of 15 | 9 | 6 | `c8b6fe59402de0c1b005f551eaf50b4b54d079c800a0b212e0eb4773b50130e3` |
 
-All 30 rows and their current states are listed at https://devnode.telegraphprotocol.com/api/evalpool/submissions/mine?submitter=0x5662dC9e9798c97ce639b61D89C6Ce61A5aaCFA2. The required Telegraph MCP request is still pending.
+All 30 rows and their current states are listed at https://devnode.telegraphprotocol.com/api/evalpool/submissions/mine?submitter=0x5662dC9e9798c97ce639b61D89C6Ce61A5aaCFA2.
+
+### Telegraph MCP request
+
+On December 31, 2026, we sent a `CODE_REVIEW_GENERAL` request through Telegraph MCP 2.4.5 on the Sepolia testnet. The client was `loopedin-labs-telegraph-client` 1.0.0. We asked it to review a Python function with a mutable default argument. The miner PREFLIGHT Infrastructure Signals returned "Request changes" and recommended using `None` as the default. The request took 12.1 seconds and cost 0.01 test USDC from escrow.
+
+- MCP request receipt: `0x86b594091e36bf892ed86eb20222976177575e95c26230690edd0540d30f962c`
+- Signal hash: `0x1f586ff343bb46d8d3b8f0416f776c94213ed64981eeb5f9203b11ce0f677e56`
 
 ## License
 
