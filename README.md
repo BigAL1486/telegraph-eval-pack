@@ -38,6 +38,17 @@ npm run upload -- data/CODE_REVIEW_GENERAL.jsonl
 npm run upload -- data/SECURITY_REVIEW_GENERAL.jsonl
 ```
 
+## Live proof
+
+Both files were uploaded to Telegraph's devnode on Sepolia, chain ID 11155111, on December 31, 2026, from `0x5662dC9e9798c97ce639b61D89C6Ce61A5aaCFA2`. Neither upload had duplicates or rejected rows. The node did not return batch IDs, so the table gives one admitted row hash from each file.
+
+| Intent | Accepted | Admitted | Held for review | Example row hash |
+| --- | ---: | ---: | ---: | --- |
+| `CODE_REVIEW_GENERAL` | 15 of 15 | 12 | 3 | `c532c34cdff3a8e8f664ec7f86ce18487eb0b964465a9c66e91e9af9938f1fff` |
+| `SECURITY_REVIEW_GENERAL` | 15 of 15 | 9 | 6 | `c8b6fe59402de0c1b005f551eaf50b4b54d079c800a0b212e0eb4773b50130e3` |
+
+All 30 rows and their current states are listed at https://devnode.telegraphprotocol.com/api/evalpool/submissions/mine?submitter=0x5662dC9e9798c97ce639b61D89C6Ce61A5aaCFA2. The required Telegraph MCP request is still pending.
+
 ## License
 
 MIT
