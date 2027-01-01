@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Telegraph Eval Pack | Mission 10 Evaluation Pool Material</title>
+  <style>
+    :root {
+      --bg: #0c0f14;
+      --panel: #141923;
+      --border: #273044;
+      --text: #e7eef8;
+      --muted: #93a3bc;
+      --accent: #a78bfa;
+      --green: #34d399;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: var(--sans); background: var(--bg); color: var(--text); line-height: 1.55; }
+    .wrap { max-width: 1020px; margin: 0 auto; padding: 32px 20px 64px; }
+    header { border-bottom: 1px solid var(--border); padding-bottom: 22px; margin-bottom: 26px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; }
+    h1 { margin: 0 0 8px; font-size: 28px; }
+    h2 { margin: 0 0 12px; font-size: 18px; }
+    .sub { color: var(--muted); max-width: 660px; margin: 0; font-size: 15px; }
+    .badge { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; border: 1px solid var(--border); background: #1d1831; color: var(--accent); }
+    .btn { display: inline-block; padding: 9px 14px; border-radius: 8px; border: 1px solid var(--border); background: var(--accent); color: #0c0a1a; text-decoration: none; font-size: 13px; font-weight: 700; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; margin-bottom: 24px; }
+    .card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; }
+    .k { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .mono { font-family: var(--mono); font-size: 12px; }
+    .pill { display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 12px; font-weight: 600; font-family: var(--mono); background: rgba(52,211,153,0.14); color: var(--green); }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { text-align: left; padding: 9px 8px; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-size: 12px; }
+    pre { background: #090c12; border: 1px solid var(--border); border-radius: 8px; padding: 12px; overflow-x: auto; font-family: var(--mono); font-size: 12px; }
+    a { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <span class="badge">LoopedIn Labs · Telegraph Season II Part 2 · Mission 10</span>
+        <h1>Telegraph Eval Pack</h1>
+        <p class="sub">
+          30 validated preference_pair evaluation rows across CODE_REVIEW_GENERAL and SECURITY_REVIEW_GENERAL,
+          backed by 12 official documentation domains, paired with a strict schema validator and EIP-191 submission CLI.
+        </p>
+      </div>
+      <a class="btn" href="https://github.com/BigAL1486/telegraph-eval-pack" target="_blank" rel="noreferrer">GitHub Repo</a>
+    </header>
+
+    <div class="grid">
+      <div class="card">
+        <div class="k">CODE_REVIEW_GENERAL batch</div>
+        <div style="margin-top:8px;"><span class="pill">15 / 15 VALID</span></div>
+        <p class="sub" style="margin-top:8px;">Covers Python, Go, TypeScript, React, Rust, and PostgreSQL design, resource leak, concurrency, and pagination edge cases. Max pairwise Jaccard: 0.28 across 8 official docs domains.</p>
+        <div id="live-code" class="mono" style="margin-top:10px; color:var(--muted);">Checking devnode status...</div>
+      </div>
+      <div class="card">
+        <div class="k">SECURITY_REVIEW_GENERAL batch</div>
+        <div style="margin-top:8px;"><span class="pill">15 / 15 VALID</span></div>
+        <p class="sub" style="margin-top:8px;">Covers CWE-89 SQLi, CWE-918 SSRF, CWE-347 JWT bypass, CWE-22 path traversal, CWE-208 timing attacks, CWE-78 command injection, CORS, YAML RCE, IDOR, mass assignment, prototype pollution, and XSS. Max pairwise Jaccard: 0.40.</p>
+        <div id="live-sec" class="mono" style="margin-top:10px; color:var(--muted);">Checking devnode status...</div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:24px;">
+      <h2>Reproduce locally</h2>
+      <pre>git clone https://github.com/BigAL1486/telegraph-eval-pack.git
+cd telegraph-eval-pack
+npm install
+npm test
+npm run validate
+npm run status
+npm run upload -- data/CODE_REVIEW_GENERAL.jsonl --dry-run</pre>
+    </div>
+
+    <div class="card">
+      <h2>Validation checks enforced before upload</h2>
+      <table>
+        <thead><tr><th>Check</th><th>Rule</th><th>Result</th></tr></thead>
+        <tbody>
+          <tr><td>Prompt judge window</td><td>16 to 16,000 chars, key facts within first 400 chars</td><td><span class="pill">30/30 PASS</span></td></tr>
+          <tr><td>Truth judge window</td><td>Non-empty reference answer, key facts within first 700 chars</td><td><span class="pill">30/30 PASS</span></td></tr>
+          <tr><td>Distinct preference pairs</td><td>chosen != rejected and truth != rejected</td><td><span class="pill">30/30 PASS</span></td></tr>
+          <tr><td>Duplicate & overlap guard</td><td>Unicode NFC exact dedupe + pairwise Jaccard &lt; 0.50</td><td><span class="pill">PASS (0.28 / 0.40)</span></td></tr>
+          <tr><td>Provenance attestation</td><td>Valid https:// official spec URLs, non-synthetic source_kind</td><td><span class="pill">12 DOMAINS</span></td></tr>
+          <tr><td>EIP-191 submission v1</td><td>5-line canonical message + sha256 body hash + chain_id 11155111</td><td><span class="pill">TESTED</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <script>
+    async function loadPool(intent, elId) {
+      const el = document.getElementById(elId);
+      try {
+        const res = await fetch("https://devnode.telegraphprotocol.com/api/evalpool/status?intent_id=" + intent);
+        const d = await res.json();
+        el.textContent = "Live devnode Epoch " + d.current_epoch + ": " + (d.by_state?.eligible ?? 0) + " eligible rows from " + d.eligible_submitters + " submitters";
+      } catch (e) {
+        el.textContent = "Devnode status unavailable from browser CORS (" + e.message + "). Run npm run status locally.";
+      }
+    }
+    loadPool("CODE_REVIEW_GENERAL", "live-code");
+    loadPool("SECURITY_REVIEW_GENERAL", "live-sec");
+  </script>
+</body>
+</html>

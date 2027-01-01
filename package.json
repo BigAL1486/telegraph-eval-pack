@@ -1,0 +1,23 @@
+{
+  "name": "telegraph-eval-pack",
+  "version": "1.0.0",
+  "description": "Validated Evaluation Pool Material batches and EIP-191 submission toolkit for Telegraph Season II Part 2 (Mission 10)",
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "test": "tsx --test test/validate.test.ts",
+    "validate": "tsx src/validate.ts",
+    "status": "tsx src/status.ts",
+    "upload": "tsx src/upload.ts"
+  },
+  "author": "LoopedIn Labs",
+  "license": "MIT",
+  "dependencies": {
+    "ethers": "^6.18.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.18",
+    "typescript": "^7.1.2"
+  }
+}
